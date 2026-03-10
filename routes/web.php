@@ -10,8 +10,4 @@ Route::get('/', function () {
 Route::get('/hello-word', function () {
     return view('hola');
 }); 
-Route::get('/contacto', [ControllerContacto::class, 'formularioContacto'])
-    ->name('contacto');
-
-Route::post('/recibe-formulario', [ControllerContacto::class, 'recibeFormulario'])
-    ->name('recibe-formulario');
+Route::resource('contactos', ControllerContacto::class);
