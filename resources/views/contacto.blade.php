@@ -3,21 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto</title>
+    <title>Formulario de contacto</title>
 </head>
 <body>
     <h1>Formulario de contacto</h1>
-    <form action="recibe-formulario" method="POST">
-        <label for="name">Nombre</label>
-        <input type="text" id="name" name="name">
 
-        <label for="email">Correo electornico</label>
-        <input type="text" id="email" name="email">
+    @if(session('success'))
+        <p style="color: green;">{{ session('success') }}</p>
+    @endif
 
-        <label for="message">Mensaje</label>
-        <textarea name="message" id="message" rows="4" cols="50"></textarea>
+    @if($errors->any())
+        <ul style="color: red;">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
 
-        <input type="submit" value="Enviar">
+    <form action="{{ route('recibe-formulario') }}" method="POST">
+        @csrf
+
+        <label for="nombre">Nombre</label><br>
+        <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}"><br><br>
+
+        <label for="correo">Correo electronico</label><br>
+        <input type="email" name="correo" id="correo" value="{{ old('correo') }}"><br><br>
+
+        <label for="mensaje">Mensaje</label><br>
+        <textarea name="mensaje" id="mensaje">{{ old('mensaje') }}</textarea><br><br>
+
+        <button type="submit">Guardar</button>
     </form>
 </body>
 </html>
